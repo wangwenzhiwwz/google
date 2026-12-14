@@ -437,11 +437,7 @@
         const file = fileInput.files && fileInput.files[0];
         if (file) uploadImageToLens(file);
       });
-      lensBtn.addEventListener('click', () => {
-        const url = new URL('https://lens.google.com/');
-        if (input.value.trim()) url.searchParams.set('q', input.value.trim());
-        window.open(url.toString(), '_blank', 'noopener');
-      });
+      lensBtn.addEventListener('click', () => window.open('https://lens.google.com/', '_blank', 'noopener'));
       aiModeBtn.addEventListener('click', () => {
         const q = input.value.trim();
         const url = new URL('https://www.google.com/search');
