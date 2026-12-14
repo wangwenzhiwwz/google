@@ -310,6 +310,26 @@
         recentList.replaceChildren();
         recentSection.hidden = !historyOpen || history.length === 0 || input.value.trim().length > 0;
         form.classList.toggle('history-open', !recentSection.hidden);
+        const existingHead = recentSection.querySelector('.recent-head');
+        if (existingHead) existingHead.remove();
+        if (!recentSection.hidden) {
+          const head = document.createElement('div');
+          head.className = 'recent-head';
+          const label = document.createElement('span');
+          label.textContent = 'Recent searches';
+          const clearAll = document.createElement('button');
+          clearAll.type = 'button';
+          clearAll.className = 'recent-clear';
+          clearAll.textContent = 'Clear all';
+          clearAll.addEventListener('click', () => {
+            try { localStorage.removeItem(HISTORY_KEY); } catch (_) {}
+            historyOpen = false;
+            renderHistory();
+            input.focus();
+          });
+          head.append(label, clearAll);
+          recentSection.insertBefore(head, recentList);
+        }
         history.forEach(query => {
           const item = document.createElement('li');
           item.className = 'recent-item';
@@ -376,11 +396,52 @@
       });
       images.addEventListener('click', searchImages);
       addBtn.addEventListener('click', () => fileInput.click());
+      async function uploadImageToLens(file) {
+        if (!file) return;
+        if (!file.type.startsWith('image/')) {
+          hint.textContent = 'Please choose an image file.';
+          return;
+        }
+        if (file.size > 20 * 1024 * 1024) {
+          hint.textContent = 'Image is too large. Choose an image smaller than 20 MB.';
+          return;
+        }
+        hint.textContent = 'Preparing image search…';
+        let dimensions = '1000,1000';
+        try {
+          const bitmap = await createImageBitmap(file);
+          dimensions = bitmap.width + ',' + bitmap.height;
+          bitmap.close();
+        } catch (_) {}
+        const uploadForm = document.createElement('form');
+        uploadForm.method = 'POST';
+        uploadForm.enctype = 'multipart/form-data';
+        uploadForm.action = 'https://lens.google.com/upload?ep=cntpubb&st=' + Date.now() + '&vpw=' + window.innerWidth + '&vph=' + window.innerHeight + '&hl=' + encodeURIComponent(navigator.language || 'en');
+        uploadForm.style.display = 'none';
+        const imageInput = document.createElement('input');
+        imageInput.type = 'file';
+        imageInput.name = 'encoded_image';
+        const transfer = new DataTransfer();
+        transfer.items.add(file);
+        imageInput.files = transfer.files;
+        const sizeInput = document.createElement('input');
+        sizeInput.type = 'hidden';
+        sizeInput.name = 'processed_image_dimensions';
+        sizeInput.value = dimensions;
+        uploadForm.append(imageInput, sizeInput);
+        document.body.append(uploadForm);
+        uploadForm.submit();
+        uploadForm.remove();
+      }
       fileInput.addEventListener('change', () => {
         const file = fileInput.files && fileInput.files[0];
-        if (file) hint.textContent = 'Selected image: ' + file.name + ' · Upload search is not connected.';
+        if (file) uploadImageToLens(file);
       });
-      lensBtn.addEventListener('click', () => window.open('https://lens.google.com/', '_blank', 'noopener'));
+      lensBtn.addEventListener('click', () => {
+        const url = new URL('https://lens.google.com/');
+        if (input.value.trim()) url.searchParams.set('q', input.value.trim());
+        window.open(url.toString(), '_blank', 'noopener');
+      });
       aiModeBtn.addEventListener('click', () => {
         const q = input.value.trim();
         const url = new URL('https://www.google.com/search');
