@@ -47,11 +47,11 @@
     .search-form.history-open .buttons{display:none}
     .searchbox:hover,.searchbox:focus-within{background:var(--search-hover);border-color:var(--muted);box-shadow:var(--search-shadow)}
     
-    .search-icon{width:18px;height:18px;flex:none;color:#80868b}
+    .search-icon{width:20px;height:20px;flex:none;color:var(--muted)}
     #query{min-width:0;flex:1;height:100%;border:0;outline:0;background:transparent;color:var(--text);font-size:16px}
     #query::-webkit-search-cancel-button,#query::-webkit-search-decoration{-webkit-appearance:none;appearance:none;display:none}
     #query::-webkit-search-cancel-button,#query::-webkit-search-decoration{-webkit-appearance:none;appearance:none;display:none}
-    .clear-btn,.voice-btn{width:32px;height:36px;display:none;align-items:center;justify-content:center;flex:none;border:0;background:transparent;color:var(--muted);border-radius:50%;cursor:pointer}
+    .clear-btn,.voice-btn{width:32px;height:36px;display:none;align-items:center;justify-content:center;flex:none;border:0;background:transparent;color:var(--muted);border-radius:50%;cursor:pointer}.voice-btn{width:36px;height:36px;background:#000;color:#fff}.voice-btn:hover{background:#242424}.voice-btn:focus-visible{outline:2px solid var(--focus);outline-offset:3px}
     .clear-btn.visible{display:inline-flex}
     .voice-btn{display:inline-flex}
     .clear-btn:hover,.voice-btn:hover{background:var(--hover)}
@@ -121,11 +121,11 @@
     </a>
     <form class="search-form" id="searchForm" action="https://www.google.com/search" method="get" role="search">
       <div class="searchbox">
-        <svg class="search-icon" viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M15.5 14h-.79l-.28-.27A6.47 6.47 0 0 0 16 9.5 6.5 6.5 0 1 0 9.5 16c1.61 0 3.09-.59 4.23-1.57l.27.28v.79l5 4.99L20.49 19l-4.99-5zM9.5 14A4.5 4.5 0 1 1 9.5 5a4.5 4.5 0 0 1 0 9z"/></svg>
+        <svg class="search-icon" viewBox="0 0 24 24" aria-hidden="true"><circle cx="10.8" cy="10.8" r="6.6" fill="none" stroke="currentColor" stroke-width="2.4"/><path d="m16 16 4.2 4.2" fill="none" stroke="currentColor" stroke-width="2.8" stroke-linecap="round"/></svg>
         <input id="query" type="search" name="q" aria-label="Search Google" autocomplete="off" spellcheck="false" required>
         <button class="clear-btn" id="clearBtn" type="button" aria-label="Clear search" title="Clear">×</button>
         <button class="voice-btn" id="voiceBtn" type="button" aria-label="Search by voice" title="Search by voice">
-          <svg viewBox="0 0 24 24" aria-hidden="true"><path fill="#4285f4" d="M12 14a3 3 0 0 0 3-3V5a3 3 0 0 0-6 0v6a3 3 0 0 0 3 3z"/><path fill="#34a853" d="M17 11a5 5 0 0 1-10 0H5a7 7 0 0 0 6 6.93V21h2v-3.07A7 7 0 0 0 19 11z"/><path fill="#ea4335" d="M12 2a3 3 0 0 0-3 3v6a3 3 0 0 0 3 3z"/><path fill="#fbbc05" d="M9 5v6a3 3 0 0 0 3 3V2a3 3 0 0 0-3 3z"/></svg>
+          <svg viewBox="0 0 24 24" aria-hidden="true"><rect x="9" y="2.5" width="6" height="12" rx="3" fill="currentColor"/><path d="M5.5 10.5a6.5 6.5 0 0 0 13 0M12 17v4M9 21h6" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg>
         </button>
       </div>
       <section class="recent" id="recentSection" aria-label="Recent searches" hidden>
