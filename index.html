@@ -51,7 +51,7 @@
     #query{min-width:0;flex:1;height:100%;border:0;outline:0;background:transparent;color:var(--text);font-size:16px}
     #query::-webkit-search-cancel-button,#query::-webkit-search-decoration{-webkit-appearance:none;appearance:none;display:none}
     #query::-webkit-search-cancel-button,#query::-webkit-search-decoration{-webkit-appearance:none;appearance:none;display:none}
-    .clear-btn,.voice-btn{width:32px;height:36px;display:none;align-items:center;justify-content:center;flex:none;border:0;background:transparent;color:var(--muted);border-radius:50%;cursor:pointer}.voice-btn{width:36px;height:36px;background:#000;color:#fff}.voice-btn:hover{background:#242424}.voice-btn:focus-visible{outline:2px solid var(--focus);outline-offset:3px}
+    .clear-btn,.voice-btn{width:32px;height:36px;display:none;align-items:center;justify-content:center;flex:none;border:0;background:transparent;color:var(--muted);border-radius:50%;cursor:pointer}.voice-btn{width:32px;height:36px;background:transparent;color:var(--text)}.voice-btn:hover{background:transparent}.voice-btn:focus-visible{outline:2px solid var(--focus);outline-offset:3px}
     .clear-btn.visible{display:inline-flex}
     .voice-btn{display:inline-flex}
     .clear-btn:hover,.voice-btn:hover{background:var(--hover)}
@@ -125,7 +125,7 @@
         <input id="query" type="search" name="q" aria-label="Search Google" autocomplete="off" spellcheck="false" required>
         <button class="clear-btn" id="clearBtn" type="button" aria-label="Clear search" title="Clear">×</button>
         <button class="voice-btn" id="voiceBtn" type="button" aria-label="Search by voice" title="Search by voice">
-          <svg viewBox="0 0 24 24" aria-hidden="true"><rect x="9" y="2.5" width="6" height="12" rx="3" fill="currentColor"/><path d="M5.5 10.5a6.5 6.5 0 0 0 13 0M12 17v4M9 21h6" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg>
+          <svg viewBox="0 0 24 24" aria-hidden="true"><rect x="9" y="2.5" width="6" height="12" rx="3" fill="currentColor"/><path d="M5.5 10.5a6.5 6.5 0 0 0 13 0M12 17v4M9 21h6" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"/></svg>
         </button>
       </div>
       <section class="recent" id="recentSection" aria-label="Recent searches" hidden>
