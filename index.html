@@ -310,26 +310,6 @@
         recentList.replaceChildren();
         recentSection.hidden = !historyOpen || history.length === 0 || input.value.trim().length > 0;
         form.classList.toggle('history-open', !recentSection.hidden);
-        const existingHead = recentSection.querySelector('.recent-head');
-        if (existingHead) existingHead.remove();
-        if (!recentSection.hidden) {
-          const head = document.createElement('div');
-          head.className = 'recent-head';
-          const label = document.createElement('span');
-          label.textContent = 'Recent searches';
-          const clearAll = document.createElement('button');
-          clearAll.type = 'button';
-          clearAll.className = 'recent-clear';
-          clearAll.textContent = 'Clear all';
-          clearAll.addEventListener('click', () => {
-            try { localStorage.removeItem(HISTORY_KEY); } catch (_) {}
-            historyOpen = false;
-            renderHistory();
-            input.focus();
-          });
-          head.append(label, clearAll);
-          recentSection.insertBefore(head, recentList);
-        }
         history.forEach(query => {
           const item = document.createElement('li');
           item.className = 'recent-item';
