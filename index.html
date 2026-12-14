@@ -13,8 +13,8 @@
   <meta name="apple-mobile-web-app-title" content="Google">
   <meta name="apple-mobile-web-app-capable" content="yes">
   <style>
-    :root{color-scheme:light;--page:#fff;--text:#202124;--muted:#5f6368;--line:#dadce0;--hover:#f8f9fa;--footer:#f2f2f2;--footer-line:#dadce0;--focus:#1a73e8;--search-bg:#fff;--search-border:#dfe1e5;--search-hover:#fff;--search-shadow:0 1px 6px rgba(32,33,36,.18);--button-bg:#f8f9fa;--button-border:#f8f9fa;--recent-shadow:0 4px 10px rgba(32,33,36,.18)}
-    @media(prefers-color-scheme:dark){:root:not([data-theme="light"]){color-scheme:dark;--page:#202124;--text:#e8eaed;--muted:#bdc1c6;--line:#3c4043;--hover:#303134;--footer:#171717;--footer-line:#3c4043;--focus:#8ab4f8;--search-bg:#202124;--search-border:#5f6368;--search-hover:#303134;--search-shadow:0 1px 6px rgba(0,0,0,.28);--button-bg:#303134;--button-border:#303134;--recent-shadow:0 4px 18px rgba(0,0,0,.45)}}
+    :root{color-scheme:light;--page:#fff;--text:#202124;--muted:#5f6368;--line:#dadce0;--hover:#f8f9fa;--footer:#f2f2f2;--footer-line:#dadce0;--focus:#1a73e8;--search-bg:#fff;--search-border:#dadce0;--search-hover:#fff;--search-shadow:0 1px 6px rgba(32,33,36,.16);--button-bg:#f8f9fa;--button-border:#f8f9fa;--recent-shadow:0 4px 10px rgba(32,33,36,.18)}
+    @media(prefers-color-scheme:dark){:root:not([data-theme="light"]){color-scheme:dark;--page:#202124;--text:#e8eaed;--muted:#bdc1c6;--line:#3c4043;--hover:#303134;--footer:#171717;--footer-line:#3c4043;--focus:#8ab4f8;--search-bg:#202124;--search-border:#3c4043;--search-hover:#303134;--search-shadow:0 1px 6px rgba(0,0,0,.24);--button-bg:#303134;--button-border:#303134;--recent-shadow:0 4px 18px rgba(0,0,0,.45)}}
     :root[data-theme="dark"]{color-scheme:dark;--page:#202124;--text:#e8eaed;--muted:#bdc1c6;--line:#3c4043;--hover:#303134;--footer:#171717;--footer-line:#3c4043;--focus:#8ab4f8;--search-bg:#202124;--search-border:#5f6368;--search-hover:#303134;--search-shadow:0 1px 6px rgba(0,0,0,.28);--button-bg:#303134;--button-border:#303134;--recent-shadow:0 4px 18px rgba(0,0,0,.45)}
     :root[data-theme="light"]{color-scheme:light}
     
@@ -42,10 +42,10 @@
     main{width:100%;flex:1;min-height:0;display:flex;flex-direction:column;align-items:center;justify-content:flex-start;padding:clamp(140px,19vh,170px) 22px 48px}
     .logo{display:block;width:272px;max-width:65vw;height:auto;margin:0 auto 26px}
     .search-form{width:700px;max-width:calc(100vw - 44px);position:relative}
-    .searchbox{height:50px!important;width:100%;display:flex;align-items:center;border:1px solid var(--search-border);border-radius:999px;padding:0 20px;gap:14px;background:var(--search-bg);box-shadow:0 1px 3px rgba(32,33,36,.10);transition:box-shadow .18s,border-color .18s,background .18s}
+    .searchbox{height:50px!important;width:100%;display:flex;align-items:center;border:1px solid var(--search-border);border-radius:999px;padding:0 20px;gap:14px;background:var(--search-bg);box-shadow:0 1px 3px rgba(32,33,36,.06);transition:box-shadow .18s,border-color .18s,background .18s}
     .search-form.history-open .searchbox{border-radius:26px 26px 0 0;border-bottom-color:transparent;box-shadow:0 1px 6px rgba(32,33,36,.22)}
     .search-form.history-open .buttons{display:none}
-    .searchbox:hover,.searchbox:focus-within{background:var(--search-hover);border-color:var(--muted);box-shadow:var(--search-shadow)}
+    .searchbox:hover,.searchbox:focus-within{background:var(--search-hover);border-color:var(--search-border);box-shadow:var(--search-shadow)}
     
     .search-icon{width:20px;height:20px;flex:none;color:var(--muted)}
     #query{min-width:0;flex:1;height:100%;border:0;outline:0;background:transparent;color:var(--text);font-size:16px}
