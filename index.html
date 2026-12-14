@@ -41,42 +41,45 @@
     .apps svg{width:22px;height:22px;fill:currentColor}
     main{width:100%;flex:1;min-height:0;display:flex;flex-direction:column;align-items:center;justify-content:flex-start;padding:clamp(140px,19vh,170px) 22px 48px}
     .logo{display:block;width:272px;max-width:65vw;height:auto;margin:0 auto 26px}
-    .search-form{width:700px;max-width:calc(100vw - 44px);position:relative}
-    .searchbox{height:50px!important;width:100%;display:flex;align-items:center;border:1px solid var(--search-border);border-radius:999px;padding:0 20px;gap:14px;background:var(--search-bg);box-shadow:0 1px 3px rgba(32,33,36,.06);transition:box-shadow .18s,border-color .18s,background .18s}
-    .search-form.history-open .searchbox{border-radius:26px 26px 0 0;border-bottom-color:transparent;box-shadow:0 1px 6px rgba(32,33,36,.22)}
+    .search-form{width:1032px;max-width:calc(100vw - 64px);position:relative}
+    .searchbox{height:76px!important;width:100%;display:flex;align-items:center;border:1px solid var(--search-border);border-radius:40px;padding:0 18px;gap:0;background:var(--search-bg);box-shadow:0 2px 8px rgba(60,64,67,.16);transition:box-shadow .18s,border-color .18s,background .18s}
+    .search-form.history-open .searchbox{border-radius:28px 28px 0 0;border-bottom-color:var(--line);box-shadow:0 3px 12px rgba(60,64,67,.16)}
     .search-form.history-open .buttons{display:none}
     .searchbox:hover,.searchbox:focus-within{background:var(--search-hover);border-color:var(--search-border);box-shadow:var(--search-shadow)}
-    
-    .search-icon{width:20px;height:20px;flex:none;color:var(--muted)}
+    .add-btn{width:44px;height:44px;display:inline-flex;align-items:center;justify-content:center;flex:none;border:0;border-radius:50%;background:transparent;color:var(--text);cursor:pointer}
+    .add-btn:hover{background:var(--hover)}
+    .add-btn svg{width:28px;height:28px}
+    .search-divider{width:1px;height:30px;background:var(--line);margin:0 14px 0 8px;flex:none}
     #query{min-width:0;flex:1;height:100%;border:0;outline:0;background:transparent;color:var(--text);font-size:16px}
     #query::-webkit-search-cancel-button,#query::-webkit-search-decoration{-webkit-appearance:none;appearance:none;display:none}
-    #query::-webkit-search-cancel-button,#query::-webkit-search-decoration{-webkit-appearance:none;appearance:none;display:none}
-    .clear-btn,.voice-btn{width:32px;height:36px;display:none;align-items:center;justify-content:center;flex:none;border:0;background:transparent;color:var(--muted);border-radius:50%;cursor:pointer}.voice-btn{width:32px;height:36px;background:transparent;color:var(--text)}.voice-btn:hover{background:transparent}.voice-btn:focus-visible{outline:2px solid var(--focus);outline-offset:3px}
+    .clear-btn,.voice-btn,.lens-btn{width:44px;height:44px;display:none;align-items:center;justify-content:center;flex:none;border:0;background:transparent;color:var(--text);border-radius:50%;cursor:pointer}
     .clear-btn.visible{display:inline-flex}
-    .voice-btn{display:inline-flex}
-    .clear-btn:hover,.voice-btn:hover{background:var(--hover)}
-    .voice-btn svg{width:20px;height:20px}
+    .voice-btn,.lens-btn{display:inline-flex}
+    .clear-btn:hover,.voice-btn:hover,.lens-btn:hover{background:var(--hover)}
+    .voice-btn svg,.lens-btn svg{width:24px;height:24px}
+    .ai-mode{height:48px;display:inline-flex;align-items:center;justify-content:center;gap:8px;flex:none;margin-left:8px;padding:0 16px;border:0;border-radius:24px;background:var(--hover);color:var(--text);font-size:16px;white-space:nowrap;cursor:pointer}
+    .ai-mode:hover{filter:brightness(.97)}
+    .ai-mode svg{width:22px;height:22px}
+    .file-input{display:none}
     .buttons{display:flex;justify-content:center;gap:12px;margin-top:28px}
     .search-btn{min-height:36px;padding:0 16px;border:1px solid var(--button-border);border-radius:4px;background:var(--button-bg);color:var(--text);cursor:pointer;transition:border-color .15s,box-shadow .15s,background .15s}
     .search-btn:hover,.search-btn:focus-visible{border-color:var(--line);box-shadow:0 1px 1px rgba(0,0,0,.1);outline:0}
     .hint{min-height:22px;margin-top:16px;color:var(--muted);font-size:12px;text-align:center}
-    .recent{max-height:min(440px,calc(100vh - 180px));overflow-y:auto;overscroll-behavior:contain;scrollbar-width:none;-ms-overflow-style:none;position:absolute;top:45px;left:0;z-index:5;width:100%;margin:0;padding:4px 8px 8px;color:var(--muted);background:var(--page);border:1px solid var(--line);border-top:1px solid var(--footer-line);border-radius:0 0 26px 26px;box-shadow:var(--recent-shadow)}
-    
+    .recent{max-height:min(530px,calc(100vh - 220px));overflow-y:auto;overscroll-behavior:contain;scrollbar-width:none;-ms-overflow-style:none;position:absolute;top:75px;left:0;z-index:5;width:100%;margin:0;padding:8px 12px 18px;color:var(--muted);background:var(--page);border:1px solid var(--line);border-top:0;border-radius:0 0 28px 28px;box-shadow:0 5px 12px rgba(60,64,67,.16)}
     .recent::-webkit-scrollbar{display:none;width:0;height:0}
     .recent[hidden]{display:none}
     .recent-head{display:flex;align-items:center;justify-content:space-between;padding:9px 16px 11px;font-size:15px;font-weight:600;color:var(--text)}
     .recent-clear{border:0;background:transparent;color:var(--muted);font-size:14px;font-weight:500;cursor:pointer;padding:6px 8px;border-radius:6px}
     .recent-clear:hover{background:var(--hover);color:var(--text)}
     .recent-list{list-style:none;margin:0;padding:0}
-    .recent-item{display:flex;align-items:center;gap:10px;min-height:32px;padding:0 12px;border-radius:7px}
+    .recent-item{display:flex;align-items:center;gap:16px;min-height:48px;padding:0 12px;border-radius:8px}
     .recent-item:hover{background:var(--hover)}
-    .recent-query{flex:1;min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;color:var(--text);text-align:left;padding:3px 2px;border:0;background:transparent;cursor:pointer;font-family:Arial,sans-serif;font-size:14px;font-weight:400;line-height:18px;letter-spacing:0}
-    .recent-remove{flex:none;border:0;background:transparent;color:var(--muted);width:24px;height:24px;border-radius:50%;font-size:17px;cursor:pointer;opacity:.65}
-    .recent-remove:hover{opacity:1;background:var(--page)}
-    .recent-clock{width:14px;height:14px;flex:none;color:#9aa0a6}
-    .recent-actions{display:flex;justify-content:center;gap:8px;padding-top:8px}
-    .search-form.history-open .recent-actions .search-btn{min-height:34px;padding:0 18px;border-radius:8px;border-color:transparent}
-    .recent-remove{opacity:0;transition:opacity .15s}
+    .recent-query{flex:1;min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;color:var(--text);text-align:left;padding:7px 2px;border:0;background:transparent;cursor:pointer;font-family:Arial,sans-serif;font-size:18px;font-weight:400;line-height:24px;letter-spacing:0}
+    .recent-remove{flex:none;border:0;background:transparent;color:var(--muted);width:24px;height:24px;border-radius:50%;font-size:17px;cursor:pointer;opacity:0}
+    .recent-remove:hover{opacity:1;background:var(--hover)}
+    .recent-clock{width:20px;height:20px;flex:none;color:#9aa0a6}
+    .recent-actions{display:none}
+    .recent-remove{transition:opacity .15s}
     .recent-item:hover .recent-remove,.recent-remove:focus-visible{opacity:1}
     .recent-query:focus-visible,.recent-remove:focus-visible,.recent-clear:focus-visible,.search-btn:focus-visible{outline:2px solid var(--focus);outline-offset:2px}
     .recent-query:focus-visible{border-radius:6px}
@@ -86,7 +89,7 @@
     .link-group{display:flex;flex-wrap:wrap;gap:28px}
     .footer-center{text-align:center;white-space:nowrap;color:inherit;text-decoration:none;cursor:pointer}.footer-center:hover{text-decoration:underline}.theme-toggle{padding:7px 0;border:0;background:transparent;color:inherit;font:inherit;cursor:pointer}.theme-toggle:hover{text-decoration:underline}.theme-toggle:focus-visible{outline:2px solid var(--focus);outline-offset:4px;border-radius:2px}
     .footer-links .link-group:last-child{justify-content:flex-end}
-    @media(max-width:700px){html,body{scrollbar-width:none;-ms-overflow-style:none}html::-webkit-scrollbar,body::-webkit-scrollbar,.recent::-webkit-scrollbar{display:none;width:0;height:0}.recent{scrollbar-width:none}.topbar{height:60px;padding:0 16px}.top-left{gap:18px}.top-right{gap:12px}.top-right .top-links{gap:12px}main{justify-content:flex-start;padding:clamp(72px,12vh,120px) 20px 32px}.logo{width:220px;margin-bottom:25px}.searchbox{height:46px;padding:0 13px;gap:9px}.buttons{margin-top:24px;gap:8px}.search-btn{padding:0 12px;font-size:13px}.hint{margin-top:20px}.footer-links{grid-template-columns:1fr;justify-items:center;gap:16px;padding:18px 16px}.footer-center{white-space:normal;grid-row:1}.footer-links .link-group:last-child{justify-content:center}.link-group{justify-content:center;gap:16px 22px}.link-group a{white-space:nowrap}}
+    @media(max-width:700px){html,body{scrollbar-width:none;-ms-overflow-style:none}html::-webkit-scrollbar,body::-webkit-scrollbar,.recent::-webkit-scrollbar{display:none;width:0;height:0}.recent{scrollbar-width:none}.topbar{height:60px;padding:0 16px}.top-left{gap:18px}.top-right{gap:12px}.top-right .top-links{gap:12px}main{justify-content:flex-start;padding:clamp(72px,12vh,120px) 20px 32px}.logo{width:220px;margin-bottom:25px}.searchbox{height:64px!important;padding:0 10px;gap:0}.add-btn{width:38px;height:38px}.search-divider{margin:0 8px 0 4px}.clear-btn,.voice-btn,.lens-btn{width:36px;height:40px}.ai-mode{height:40px;margin-left:2px;padding:0 10px;font-size:13px}.ai-mode svg{width:18px;height:18px}.recent{top:63px;max-height:calc(100vh - 180px)}.recent-query{font-size:16px}.recent-item{min-height:44px}.buttons{margin-top:24px;gap:8px}.search-btn{padding:0 12px;font-size:13px}.hint{margin-top:20px}.footer-links{grid-template-columns:1fr;justify-items:center;gap:16px;padding:18px 16px}.footer-center{white-space:normal;grid-row:1}.footer-links .link-group:last-child{justify-content:center}.link-group{justify-content:center;gap:16px 22px}.link-group a{white-space:nowrap}}
     @media(max-height:560px){main{padding-top:24px}.logo{width:180px;margin-bottom:20px}.buttons{margin-top:18px}}
     @media(max-height:560px){main{padding-top:24px}.logo{width:180px;margin-bottom:20px}.buttons{margin-top:18px}}
     @media(prefers-reduced-motion:reduce){*,*::before,*::after{transition:none!important;scroll-behavior:auto!important}}
@@ -121,12 +124,16 @@
     </a>
     <form class="search-form" id="searchForm" action="https://www.google.com/search" method="get" role="search">
       <div class="searchbox">
-        <svg class="search-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 4v16M4 12h16" fill="none" stroke="currentColor" stroke-width="3.2" stroke-linecap="square"/></svg>
+        <button class="add-btn" id="addBtn" type="button" aria-label="Add an image or file" title="Add an image or file"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 4v16M4 12h16" fill="none" stroke="currentColor" stroke-width="2.8"/></svg></button>
+        <span class="search-divider" aria-hidden="true"></span>
         <input id="query" type="search" name="q" aria-label="Search Google" autocomplete="off" spellcheck="false" required>
         <button class="clear-btn" id="clearBtn" type="button" aria-label="Clear search" title="Clear">×</button>
         <button class="voice-btn" id="voiceBtn" type="button" aria-label="Search by voice" title="Search by voice">
           <svg viewBox="0 0 24 24" aria-hidden="true"><rect x="9" y="2.5" width="6" height="12" rx="3" fill="currentColor"/><path d="M5.5 10.5a6.5 6.5 0 0 0 13 0M12 17v4M9 21h6" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"/></svg>
         </button>
+        <button class="lens-btn" id="lensBtn" type="button" aria-label="Search by image with Google Lens" title="Google Lens"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8 4H6a2 2 0 0 0-2 2v2m12-4h2a2 2 0 0 1 2 2v2M4 16v2a2 2 0 0 0 2 2h2m12-4v2a2 2 0 0 1-2 2h-2" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"/><circle cx="12" cy="11" r="3.5" fill="none" stroke="currentColor" stroke-width="2"/><path d="m14.5 14 3 3" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg></button>
+        <button class="ai-mode" id="aiModeBtn" type="button" aria-label="Open Google AI Mode"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2.5 14.1 9l6.4 2.1-6.4 2.1L12 19.5l-2.1-6.3L3.5 11.1 9.9 9 12 2.5Z" fill="currentColor"/><path d="m19 2 .8 2.2L22 5l-2.2.8L19 8l-.8-2.2L16 5l2.2-.8L19 2Z" fill="currentColor"/></svg>AI Mode</button>
+        <input class="file-input" id="fileInput" type="file" accept="image/*">
       </div>
       <section class="recent" id="recentSection" aria-label="Recent searches" hidden>
         <ul class="recent-list" id="recentList"></ul>
@@ -162,6 +169,10 @@
       const input = document.getElementById('query');
       const clear = document.getElementById('clearBtn');
       const voice = document.getElementById('voiceBtn');
+      const addBtn = document.getElementById('addBtn');
+      const fileInput = document.getElementById('fileInput');
+      const lensBtn = document.getElementById('lensBtn');
+      const aiModeBtn = document.getElementById('aiModeBtn');
       const images = document.getElementById('imagesBtn');
       const hint = document.getElementById('hint');
       const recentSection = document.getElementById('recentSection');
@@ -355,6 +366,19 @@
         renderHistory();
       });
       images.addEventListener('click', searchImages);
+      addBtn.addEventListener('click', () => fileInput.click());
+      fileInput.addEventListener('change', () => {
+        const file = fileInput.files && fileInput.files[0];
+        if (file) hint.textContent = 'Selected image: ' + file.name + ' · Upload search is not connected.';
+      });
+      lensBtn.addEventListener('click', () => window.open('https://lens.google.com/', '_blank', 'noopener'));
+      aiModeBtn.addEventListener('click', () => {
+        const q = input.value.trim();
+        const url = new URL('https://www.google.com/search');
+        url.searchParams.set('udm', '50');
+        if (q) url.searchParams.set('q', q);
+        window.open(url.toString(), '_blank', 'noopener');
+      });
 
       const SpeechRecognition = window.SpeechRecognition || window.webkitSpeechRecognition;
       if (!SpeechRecognition) {
